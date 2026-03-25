@@ -40,7 +40,19 @@ public class Main implements ApplicationListener {
             walkSheet.getWidth() / FRAME_COLS,
             walkSheet.getHeight() / FRAME_ROWS);
 
-        // Passem els frames en l'ordre correcte a un array
+
+
+
+
+
+
+
+        //----------------------------------------------------------------------------------------------------------------------
+        // Passem els frames segons el sentit del seu moviment
+        TextureRegion[] walkDown = new TextureRegion[FRAME_COLS];
+        TextureRegion[] walkLeft = new TextureRegion[FRAME_COLS];;
+        TextureRegion[] walkRight = new TextureRegion[FRAME_COLS];;
+        TextureRegion[] walkUp = new TextureRegion[FRAME_COLS];;
         TextureRegion[] walkFrames = new TextureRegion[FRAME_COLS * FRAME_ROWS];
         int index = 0;
         for (int i = 0; i < FRAME_ROWS; i++) {
@@ -48,9 +60,33 @@ public class Main implements ApplicationListener {
                 walkFrames[index++] = tmp[i][j];
             }
         }
+        //------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         // Iniciem l'animació
-        walkAnimation = new Animation<TextureRegion>(0.025f, walkFrames);
+        walkAnimation = new Animation<TextureRegion>(0.25f, walkFrames);
 
         spriteBatch = new SpriteBatch();
         stateTime = 0f;

@@ -17,7 +17,6 @@ public class Main implements ApplicationListener {
     private static final int FRAME_COLS = 4, FRAME_ROWS = 4;
 
     // Declaració d'objectes que utilitzarem
-    //Animation<TextureRegion> walkAnimation;
     Animation<TextureRegion> walkDownAnimation;
     Animation<TextureRegion> walkLeftAnimation;
     Animation<TextureRegion> walkRightAnimation;
@@ -72,16 +71,6 @@ public class Main implements ApplicationListener {
             walkUp[i] = tmp[3][i];
         }
 
-        /*
-        TextureRegion[] walkFrames = new TextureRegion[FRAME_COLS * FRAME_ROWS];
-        int index = 0;
-        for (int i = 0; i < FRAME_ROWS; i++) {
-            for (int j = 0; j < FRAME_COLS; j++) {
-                walkFrames[index++] = tmp[i][j];
-            }
-        }
-        */
-
         walkDownAnimation  = new Animation<>(0.25f, walkDown);
         walkLeftAnimation  = new Animation<>(0.25f, walkLeft);
         walkRightAnimation = new Animation<>(0.25f, walkRight);
@@ -127,7 +116,6 @@ public class Main implements ApplicationListener {
         }
 
         // Obtenim el frame correcte pel moment corresponent
-        //TextureRegion currentFrame = walkAnimation.getKeyFrame(stateTime, true);
         TextureRegion currentFrame = currentAnimation.getKeyFrame(stateTime, true);
 
         spriteBatch.begin();
